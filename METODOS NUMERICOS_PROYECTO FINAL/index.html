@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimCrisis — Simulaciones Numéricas de Crisis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ░░ FONDO ANIMADO ░░ -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+  <!-- ░░ SIDEBAR ░░ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">SC</div>
+      <div class="logo-text">
+        <span class="logo-name">SimCrisis</span>
+        <span class="logo-sub">Métodos Numéricos</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation" aria-label="Navegación principal">
+
+      <div class="nav-group">
+        <div class="nav-group-label">Dashboard</div>
+        <a href="#" class="nav-item active" data-tab="inicio">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label">Inicio</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Escenarios</div>
+
+        <a href="#" class="nav-item" data-tab="escenario-a">
+          <span class="nav-icon nav-tag nav-tag-a">A</span>
+          <span class="nav-label">Abastecimiento y Transporte</span>
+        
+          <span class="nav-badge nav-badge-a">activo</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="escenario-b">
+          <span class="nav-icon nav-tag nav-tag-b">B</span>
+          <span class="nav-label">Propagación epidémica</span>
+        
+          <span class="nav-badge nav-badge-b">activo</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="escenario-c">
+          <span class="nav-icon nav-tag nav-tag-c">C</span>
+          <span class="nav-label">Tensión financiera</span>
+        
+          <span class="nav-badge nav-badge-c">activo</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="escenario-d">
+          <span class="nav-icon nav-tag nav-tag-d">D</span>
+          <span class="nav-label">Distribución de ayuda</span>
+        
+          <span class="nav-badge nav-badge-d">activo</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="escenario-e">
+          <span class="nav-icon nav-tag nav-tag-e">E</span>
+          <span class="nav-label">Evacuación poblacional</span>
+        
+          <span class="nav-badge nav-badge-e">activo</span>
+        </a>
+        <a href="#" class="nav-item nav-item-f" data-tab="escenario-f">
+          <span class="nav-icon nav-tag nav-tag-f">F</span>
+          <span class="nav-label">Rumores de desabasto</span>
+          <span class="nav-badge">activo</span>
+        </a>
+        <a href="#" class="nav-item nav-item-g" data-tab="escenario-g">
+          <span class="nav-icon nav-tag nav-tag-g">G</span>
+          <span class="nav-label">Difusión de descontento</span>
+          <span class="nav-badge nav-badge-g">activo</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="escenario-h">
+          <span class="nav-icon nav-tag nav-tag-h">H</span>
+          <span class="nav-label">Colapso energético</span>
+        
+          <span class="nav-badge nav-badge-h">activo</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Proyecto</div>
+        <a href="#" class="nav-item" data-tab="metodologia">
+          <span class="nav-icon">≡</span>
+          <span class="nav-label">Metodología</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="referencias">
+          <span class="nav-icon">⊕</span>
+          <span class="nav-label">Referencias</span>
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">Análisis Numérico · 2025</div>
+    </div>
+  </aside>
+
+  <!-- ░░ BOTÓN HAMBURGUESA MÓVIL ░░ -->
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ░░ CONTENIDO PRINCIPAL ░░ -->
+  <div class="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-breadcrumb" id="topbar-breadcrumb">
+        <span class="breadcrumb-root">SimCrisis</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-current">Inicio</span>
+      </div>
+      <div class="topbar-right">
+        <div class="status-dot"></div>
+        <span class="topbar-status">Sistema activo</span>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLL AREA -->
+    <main class="main-content" id="main-content">
+
+      <!-- ══════════════════════════════════════════════ -->
+      <!--                  TAB: INICIO                  -->
+      <!-- ══════════════════════════════════════════════ -->
+      <div class="tab-panel active" id="tab-inicio">
+        <div class="hero-section">
+          <div class="hero-eyebrow">Proyecto Universitario · Métodos Numéricos</div>
+          <h1 class="hero-title">Simulaciones<br><em>Numéricas</em><br>de Crisis</h1>
+          <p class="hero-desc">
+            Plataforma de análisis computacional que modela fenómenos críticos mediante
+            algoritmos numéricos: sistemas lineales mal condicionados, EDOs acopladas,
+            interpolación y optimización aplicados a escenarios de crisis reales.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-hero btn-hero-a" data-tab="escenario-a">
+              <span>Escenario A</span>
+              <span class="btn-hero-sub">Abastecimiento y Red de Transporte</span>
+            </button>
+            <button class="btn-hero btn-hero-b" data-tab="escenario-b">
+              <span>Escenario B</span>
+              <span class="btn-hero-sub">Vaciado de Reservas de Carburante</span>
+            </button>
+            <button class="btn-hero btn-hero-c" data-tab="escenario-c">
+              <span>Escenario C</span>
+              <span class="btn-hero-sub">Curva Continua de Precios</span>
+            </button>
+            <button class="btn-hero btn-hero-d" data-tab="escenario-d">
+              <span>Escenario D</span>
+              <span class="btn-hero-sub">Costo Acumulado Familiar</span>
+            </button>
+            <button class="btn-hero btn-hero-e" data-tab="escenario-e">
+              <span>Escenario E</span>
+              <span class="btn-hero-sub">Umbrales Críticos · Raíces</span>
+            </button>
+            <button class="btn-hero btn-hero-f" data-tab="escenario-f">
+              <span>Escenario F</span>
+              <span class="btn-hero-sub">Sistemas mal condicionados</span>
+            </button>
+            <button class="btn-hero btn-hero-g" data-tab="escenario-g">
+              <span>Escenario G</span>
+              <span class="btn-hero-sub">EDOs acopladas · RK4</span>
+            </button>
+            <button class="btn-hero btn-hero-h" data-tab="escenario-h">
+              <span>Escenario H</span>
+              <span class="btn-hero-sub">Colapso Energético</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards de escenarios -->
+        <div class="cards-grid">
+
+          <!-- ── A ── -->
+          <div class="scenario-card scenario-card-a clickable-card" data-tab="escenario-a">
+            <div class="card-letter card-letter-a">A</div>
+            <div class="card-body">
+              <h3>Abastecimiento y Red de Transporte</h3>
+              <p>Optimización de flujos logísticos mediante sistemas lineales. Descomposición LU, Jacobi, Gauss-Seidel y SOR.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-a">Sistemas Ax=b</span>
+                <span class="tag-chip tag-chip-a">Descomp. LU</span>
+                <span class="tag-chip tag-chip-a">SOR</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-a">→</div>
+          </div>
+
+          <!-- ── B ── -->
+          <div class="scenario-card scenario-card-b clickable-card" data-tab="escenario-b">
+            <div class="card-letter card-letter-b">B</div>
+            <div class="card-body">
+              <h3>Vaciado de Reservas de Carburante</h3>
+              <p>Modelo dR/dt de reservas bajo bloqueo y pánico. Comparativa Euler · Heun · RK4 con detección de colapso.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-b">EDOs</span>
+                <span class="tag-chip tag-chip-b">Euler · Heun</span>
+                <span class="tag-chip tag-chip-b">RK4</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-b">→</div>
+          </div>
+
+          <!-- ── C ── -->
+          <div class="scenario-card scenario-card-c clickable-card" data-tab="escenario-c">
+            <div class="card-letter card-letter-c">C</div>
+            <div class="card-body">
+              <h3>Curva Continua de Precios</h3>
+              <p>Reconstrucción de precios de canasta básica durante crisis. Lagrange · Newton · Splines cúbicos naturales.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-c">Interpolación</span>
+                <span class="tag-chip tag-chip-c">Splines</span>
+                <span class="tag-chip tag-chip-c">Lagrange</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-c">→</div>
+          </div>
+
+          <!-- ── D ── -->
+          <div class="scenario-card scenario-card-d clickable-card" data-tab="escenario-d">
+            <div class="card-letter card-letter-d">D</div>
+            <div class="card-body">
+              <h3>Costo Acumulado Familiar</h3>
+              <p>Pérdida del poder adquisitivo medida por integración del gasto. Trapecio · Simpson 1/3 · Simpson 3/8.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-d">Integración</span>
+                <span class="tag-chip tag-chip-d">Simpson</span>
+                <span class="tag-chip tag-chip-d">Trapecio</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-d">→</div>
+          </div>
+
+          <!-- ── E ── -->
+          <div class="scenario-card scenario-card-e clickable-card" data-tab="escenario-e">
+            <div class="card-letter card-letter-e">E</div>
+            <div class="card-body">
+              <h3>Umbrales Críticos de Abastecimiento</h3>
+              <p>Día exacto de quiebra familiar o agotamiento de reservas. Bisección · Newton-Raphson · Secante.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-e">Raíces</span>
+                <span class="tag-chip tag-chip-e">Newton-Raphson</span>
+                <span class="tag-chip tag-chip-e">Bisección</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-e">→</div>
+          </div>
+
+          <!-- ── F ── -->
+          <div class="scenario-card scenario-card-f clickable-card" data-tab="escenario-f">
+            <div class="card-letter">F</div>
+            <div class="card-body">
+              <h3>Rumores de Desabastecimiento</h3>
+              <p>Sistemas de ecuaciones lineales mal condicionados. Regla de Cramer y número de condición κ(A).</p>
+              <div class="card-tags">
+                <span class="tag-chip">Álgebra Lineal</span>
+                <span class="tag-chip">Regla de Cramer</span>
+                <span class="tag-chip">κ(A)</span>
+              </div>
+            </div>
+            <div class="card-arrow">→</div>
+          </div>
+
+          <!-- ── G ── -->
+          <div class="scenario-card scenario-card-g clickable-card" data-tab="escenario-g">
+            <div class="card-letter card-letter-g">G</div>
+            <div class="card-body">
+              <h3>Difusión de Descontento Social</h3>
+              <p>Sistema de EDOs acopladas N-M-D. Runge-Kutta de 4to orden con integración simultánea.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-g">EDOs Acopladas</span>
+                <span class="tag-chip tag-chip-g">RK4</span>
+                <span class="tag-chip tag-chip-g">Dinámica Social</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-g">→</div>
+          </div>
+
+          <!-- ── H ── -->
+          <div class="scenario-card scenario-card-h clickable-card" data-tab="escenario-h">
+            <div class="card-letter card-letter-h">H</div>
+            <div class="card-body">
+              <h3>Colapso Energético</h3>
+              <p>Análisis de estabilidad de redes eléctricas y modelado de apagones en cascada bajo crisis.</p>
+              <div class="card-tags">
+                <span class="tag-chip tag-chip-h">Redes</span>
+                <span class="tag-chip tag-chip-h">Estabilidad</span>
+                <span class="tag-chip tag-chip-h">Cascada</span>
+              </div>
+            </div>
+            <div class="card-arrow card-arrow-h">→</div>
+          </div>
+
+        </div>
+
+        
+
+        <!-- Resumen de algoritmos -->
+        <div class="algo-summary-grid">
+          <div class="algo-summary-card">
+            <div class="algo-summary-icon">∑</div>
+            <div class="algo-summary-text">
+              <strong>Regla de Cramer</strong>
+              <span>Resolución exacta de Ax=b por cociente de determinantes</span>
+            </div>
+          </div>
+          <div class="algo-summary-card">
+            <div class="algo-summary-icon">κ</div>
+            <div class="algo-summary-text">
+              <strong>Número de Condición</strong>
+              <span>κ(A) = ‖A‖∞ · ‖A⁻¹‖∞ — cuantifica la inestabilidad</span>
+            </div>
+          </div>
+          <div class="algo-summary-card">
+            <div class="algo-summary-icon">∂</div>
+            <div class="algo-summary-text">
+              <strong>Runge-Kutta RK4</strong>
+              <span>Integración de EDOs acopladas con error O(h⁴)</span>
+            </div>
+          </div>
+          <div class="algo-summary-card">
+            <div class="algo-summary-icon">⊗</div>
+            <div class="algo-summary-text">
+              <strong>Análisis de Sensibilidad</strong>
+              <span>Respuesta del sistema ante perturbaciones en los datos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════════════════ -->
+      <!--              TAB: ESCENARIO C - INTERPOLACIÓN DE PRECIOS                -->
+      <!-- ═══════════════════════════════════════════════════════════════════════ -->
+      <div class="tab-panel" id="tab-escenario-c">
+        <section id="escenario-c" class="scenario-section">
+
+          <header class="scenario-header">
+            <div class="scenario-badge"
+              style="background: rgba(52,211,153,0.12); border-color: #34d399; color: #34d399;">
+              Escenario C
+            </div>
+            <h2 class="scenario-title">Desabastecimiento de Alimentos<br><span style="font-size: 1.4rem;">Curva Continua
+                de Precios</span></h2>
+            <p class="scenario-subtitle">Métodos de Interpolación: Lagrange · Newton · Splines Cúbicos Naturales</p>
+          </header>
+
+          <!-- Tarjetas de contexto y algoritmo -->
+          <div class="info-grid">
+            <div class="info-card context-card">
+              <h3>📉 Contexto del Problema Real</h3>
+              <p>Durante crisis de abastecimiento, los precios de la canasta familiar se registran solo en días
+                aislados.
+                Para comprender la evolución real del costo de vida y anticipar puntos de quiebre financiero,
+                es necesario reconstruir una <strong>función continua de precios</strong> a partir de datos dispersos.
+                Este módulo compara tres métodos numéricos de interpolación, evaluando su precisión y estabilidad,
+                y permite comparar el impacto en diferentes productos de la canasta básica.</p>
+            </div>
+            <div class="info-card algo-card">
+              <h3>⚙️ Algoritmos Implementados</h3>
+              <p><strong>Lagrange:</strong> Polinomio global de grado n-1. Fácil de codificar pero inestable con muchos
+                puntos.<br>
+                <strong>Newton:</strong> Usa diferencias divididas. Más eficiente para agregar nuevos puntos.<br>
+                <strong>Splines Cúbicos Naturales:</strong> Segmentos cúbicos con continuidad de primera y segunda
+                derivada.
+                Evita el fenómeno de Runge y da curvas más realistas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel de control -->
+          <div class="panel controls-panel">
+            <h3 class="panel-title">⚙️ Configuración del Escenario</h3>
+
+            <!-- Fila de selectores: Caso + Producto -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+              <div class="form-group">
+                <label for="c-caso-select">📋 Tipo de escenario</label>
+                <select id="c-caso-select" class="sim-select">
+                  <option value="ideal">📊 Caso Ideal — Datos suaves, tendencia clara</option>
+                  <option value="estres">⚠️ Caso de Estrés — Volatilidad alta, picos abruptos</option>
+                  <option value="mal">💀 Caso Mal Condicionado — Oscilaciones extremas (Runge)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="c-producto-select">🥔 Producto a analizar</label>
+                <select id="c-producto-select" class="sim-select">
+                  <option value="papa">🥔 Papa (canasta básica)</option>
+                  <option value="arroz">🍚 Arroz</option>
+                  <option value="carne">🥩 Carne</option>
+                  <option value="aceite">🫒 Aceite</option>
+                  <option value="carburante">⛽ Carburante (litro)</option>
+                  <option value="personalizado">✏️ Personalizado (editar abajo)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Datos predefinidos (editables) -->
+            <div class="form-grid-c"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+              <div class="form-group">
+                <label for="c-input-dias">📅 Días (X) — separados por comas</label>
+                <input type="text" id="c-input-dias" class="sim-input" value="1, 5, 10, 15, 20, 30">
+              </div>
+              <div class="form-group">
+                <label for="c-input-precios">💰 Precios (Y) — separados por comas</label>
+                <input type="text" id="c-input-precios" class="sim-input" value="8, 10, 13, 16, 19, 22">
+              </div>
+            </div>
+
+            <div class="form-grid-c"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+              <div class="form-group slider-group">
+                <label for="c-dia-evaluar-slider">
+                  📍 Día a estimar: <strong id="c-dia-evaluar-val">12</strong>
+                </label>
+                <input type="range" id="c-dia-evaluar-slider" class="sim-slider" min="1" max="30" step="1" value="12">
+              </div>
+              <div class="form-group">
+                <label for="c-metodo-comparar">🎯 Método para estimación puntual</label>
+                <select id="c-metodo-comparar" class="sim-select">
+                  <option value="lagrange">Lagrange</option>
+                  <option value="newton">Newton</option>
+                  <option value="spline" selected>Spline Cúbico (Recomendado)</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="c-btn-run" class="btn-run" style="background-color: #34d399; color: #0a0f1a;">
+              <span class="btn-icon">▶</span> Ejecutar Interpolación
+            </button>
+          </div>
+
+      <!-- Contenedor de resultados (inicialmente oculto) -->
+      <div id="c-results" class="results-wrapper hidden">
+
+        <!-- KPIs rápidos -->
+        <div class="kpi-bar" id="c-kpi-bar"></div>
+
+        <!-- Tabla comparativa de métodos -->
+        <div class="panel table-panel">
+          <h3 class="panel-title">📋 Comparación de Métodos de Interpolación</h3>
+          <div class="table-scroll">
+            <table class="sim-table" id="c-table-methods">
+              <thead>
+                <tr>
+                  <th>Método</th>
+                  <th>Precio estimado (día <span id="c-tabla-dia">12</span>)</th>
+                  <th>Característica principal</th>
+                  <th>Ventaja / Limitación</th>
+                </tr>
+              </thead>
+              <tbody id="c-table-body">
+                <tr>
+                  <td colspan="4">Ejecute la simulación para ver resultados</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabla de coeficientes de Splines (iteraciones / tramos) -->
+        <div class="panel table-panel">
+          <h3 class="panel-title">📐 Coeficientes de los Splines Cúbicos (por tramo)</h3>
+          <div class="table-scroll">
+            <table class="sim-table" id="c-table-splines">
+              <thead>
+                <tr>
+                  <th>Tramo [xᵢ, xᵢ₊₁]</th>
+                  <th>a (coef x³)</th>
+                  <th>b (coef x²)</th>
+                  <th>c (coef x)</th>
+                  <th>d (constante)</th>
+                </tr>
+              </thead>
+              <tbody id="c-splines-body">
+                <tr>
+                  <td colspan="5">Ejecute la simulación para ver coeficientes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="results-grid">
+          <div class="panel chart-panel">
+            <h3 class="panel-title">📈 Curvas de Interpolación vs Datos Originales</h3>
+            <div class="chart-container" style="min-height: 320px;">
+              <canvas id="c-chart-main"></canvas>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <h3 class="panel-title">⚠️ Comparación de Errores (Diferencia entre métodos)</h3>
+            <div class="chart-container" style="min-height: 320px;">
+              <canvas id="c-chart-errors"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interpretación crítica -->
+        <div class="panel interpretation-panel">
+          <h3 class="panel-title">🧠 Análisis Crítico — Respuestas a las preguntas del desafío</h3>
+          <div id="c-interpretation" class="interpretation-content">
+            <p>Ejecute la simulación para ver el análisis completo.</p>
+          </div>
+        </div>
+
+      </div> <!-- /c-results -->
+      </section>
+  </div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--              TAB: ESCENARIO D - INTEGRACIÓN NUMÉRICA                    -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-escenario-d">
+  <section id="escenario-d" class="scenario-section">
+
+    <header class="scenario-header">
+      <div class="scenario-badge" style="background: rgba(96,165,250,0.12); border-color: #60a5fa; color: #60a5fa;">
+        Escenario D
+      </div>
+      <h2 class="scenario-title">Costo Acumulado y<br><span style="font-size: 1.4rem;">Pérdida del Poder Adquisitivo Familiar</span></h2>
+      <p class="scenario-subtitle">Métodos de Integración Numérica: Trapecio · Simpson 1/3 · Simpson 3/8</p>
+    </header>
+
+    <!-- Tarjetas de contexto y algoritmo -->
+    <div class="info-grid">
+      <div class="info-card context-card">
+        <h3>📉 Contexto del Problema Real</h3>
+        <p>La inflación y el desabastecimiento no solo provocan variaciones aisladas en los precios,
+          sino que generan un <strong>efecto acumulativo</strong> en la economía del hogar.
+          Para medir el impacto financiero real sobre una familia durante un período de tiempo,
+          se debe calcular la <strong>integral definida</strong> de la función de costos.
+          Esto representa la acumulación del gasto diario y permite determinar con exactitud
+          cuántos recursos se desvían del presupuesto familiar debido al encarecimiento del mercado.</p>
+      </div>
+      <div class="info-card algo-card">
+        <h3>⚙️ Algoritmos de Integración</h3>
+        <p><strong>Regla del Trapecio:</strong> Aproxima el área bajo la curva usando trapecios.
+          Simple pero menos preciso. Error O(h²).<br>
+          <strong>Simpson 1/3:</strong> Usa parábolas de segundo grado. Requiere número par de intervalos.
+          Error O(h⁴). Muy preciso.<br>
+          <strong>Simpson 3/8:</strong> Usa polinomios de tercer grado. Requiere número de intervalos múltiplo de 3.
+          Error O(h⁴). Útil cuando no se cumple la condición de Simpson 1/3.
+        </p>
+      </div>
+    </div>
+
+    <!-- Panel de control -->
+    <div class="panel controls-panel">
+      <h3 class="panel-title">⚙️ Configuración del Escenario</h3>
+
+      <!-- Selectores: Producto + Caso -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+        <div class="form-group">
+          <label for="d-producto-select">🥔 Producto a analizar</label>
+          <select id="d-producto-select" class="sim-select">
+            <option value="papa">🥔 Papa (canasta básica)</option>
+            <option value="arroz">🍚 Arroz</option>
+            <option value="carne">🥩 Carne</option>
+            <option value="aceite">🫒 Aceite</option>
+            <option value="carburante">⛽ Carburante (litro)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="d-caso-select">📋 Tipo de escenario de precios</label>
+          <select id="d-caso-select" class="sim-select">
+            <option value="ideal">📊 Caso Ideal — Datos suaves</option>
+            <option value="estres">⚠️ Caso de Estrés — Volatilidad alta</option>
+            <option value="mal">💀 Caso Mal Condicionado — Oscilaciones extremas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ingreso familiar y días -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+        <div class="form-group">
+          <label for="d-ingreso-familiar">💰 Ingreso Familiar Mensual (Bs)</label>
+          <input type="number" id="d-ingreso-familiar" class="sim-input" value="500" step="50" min="100">
+        </div>
+        <div class="form-group">
+          <label for="d-dias-mes">📅 Días del mes a simular</label>
+          <input type="number" id="d-dias-mes" class="sim-input" value="30" min="7" max="60" step="1">
+        </div>
+      </div>
+
+      <!-- Datos de precios (editables) -->
+      <div class="form-grid-d" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+        <div class="form-group">
+          <label for="d-input-dias">📅 Días (X) — separados por comas</label>
+          <input type="text" id="d-input-dias" class="sim-input" value="1, 5, 10, 15, 20, 30">
+        </div>
+        <div class="form-group">
+          <label for="d-input-precios">💰 Precios (Y) — separados por comas</label>
+          <input type="text" id="d-input-precios" class="sim-input" value="8, 10, 13, 16, 19, 22">
+        </div>
+      </div>
+
+      <!-- SELECTOR DE MÉTODO DE INTEGRACIÓN (NUEVO) -->
+      <div style="margin-bottom: 1rem;">
+        <label for="d-metodo-select" style="font-family: monospace; font-size: 0.75rem; color: #7c8299;">🎯 SELECCIONAR MÉTODO DE INTEGRACIÓN</label>
+        <select id="d-metodo-select" class="sim-select" style="padding: 0.5rem; background: rgba(96,165,250,0.1); border-color: #60a5fa;">
+          <option value="trapecio">📐 Regla del Trapecio</option>
+          <option value="simpson13" selected>📈 Simpson 1/3 (Recomendado)</option>
+          <option value="simpson38">📊 Simpson 3/8</option>
+        </select>
+      </div>
+
+      <button id="d-btn-run" class="btn-run" style="background-color: #60a5fa; color: #0a0f1a;">
+        <span class="btn-icon">▶</span> Calcular Gasto Acumulado e Integración
+      </button>
+    </div>
+
+    <!-- Contenedor de resultados -->
+    <div id="d-results" class="results-wrapper hidden">
+
+      <!-- KPIs rápidos -->
+      <div class="kpi-bar" id="d-kpi-bar"></div>
+
+      <!-- Tabla de métodos de integración -->
+<div class="panel table-panel">
+  <h3 class="panel-title">📋 Comparación de Métodos de Integración</h3>
+  <div class="table-scroll">
+    <table class="sim-table" id="d-table-methods">
+      <thead>
+        <tr>
+          <th>Método Numérico</th>
+          <th>Gasto Mensual (Bs)</th>
+          <th>Error vs Referencia (Bs)</th>
+          <th>Precisión</th>
+        </tr>
+      </thead>
+      <tbody id="d-table-body">
+        <tr><td colspan="4">Ejecute la simulación</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+      <!-- Tabla de pérdida del poder adquisitivo -->
+      <div class="panel table-panel">
+        <h3 class="panel-title">📉 Pérdida del Poder Adquisitivo</h3>
+        <div class="table-scroll">
+          <table class="sim-table" id="d-table-perdida">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Valor (Bs)</th>
+                <th>% del Ingreso</th>
+              </tr>
+            </thead>
+            <tbody id="d-perdida-body">
+              <tr>
+                <td colspan="3">Ejecute la simulación</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabla de comparación de productos -->
+      <div class="panel table-panel">
+        <h3 class="panel-title">📊 Comparación entre Productos — ¿Cuál afecta más al gasto mensual?</h3>
+        <div class="table-scroll">
+          <table class="sim-table" id="d-table-productos">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Gasto Mensual (Bs)</th>
+                <th>Impacto en el bolsillo</th>
+                <th>Ranking</th>
+              </tr>
+            </thead>
+            <tbody id="d-productos-body">
+              <tr>
+                <td colspan="4">Ejecute la simulación</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gráfico de la curva de precios + área sombreada -->
+      <div class="panel chart-panel">
+        <h3 class="panel-title">📈 Curva de Precios y Área Bajo la Curva (Gasto Mensual)</h3>
+        <div class="chart-container" style="min-height: 350px;">
+          <canvas id="d-chart-area"></canvas>
+        </div>
+      </div>
+
+      <!-- Comparación de métodos (gráfico de barras) -->
+      <div class="panel chart-panel">
+        <h3 class="panel-title">📊 Comparación Visual de Métodos de Integración</h3>
+        <div class="chart-container" style="min-height: 300px;">
+          <canvas id="d-chart-methods"></canvas>
+        </div>
+      </div>
+
+      <!-- Análisis crítico -->
+      <div class="panel interpretation-panel">
+        <h3 class="panel-title">🧠 Análisis Crítico — Respuestas a las preguntas del desafío</h3>
+        <div id="d-interpretation" class="interpretation-content">
+          <p>Ejecute la simulación para ver el análisis completo.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--              TAB: ESCENARIO E - RAÍCES DE ECUACIONES                     -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-escenario-e">
+  <section id="escenario-e" class="scenario-section">
+
+    <header class="scenario-header">
+      <div class="scenario-badge" style="background: rgba(244,114,182,0.12); border-color: #f472b6; color: #f472b6;">
+        Escenario E
+      </div>
+      <h2 class="scenario-title">Umbrales Críticos de Abastecimiento<br><span style="font-size: 1.4rem;">Raíces de Ecuaciones No Lineales</span></h2>
+      <p class="scenario-subtitle">Métodos: Bisección · Newton-Raphson · Secante</p>
+    </header>
+
+    <!-- Contexto y Algoritmos -->
+    <div class="info-grid">
+      <div class="info-card context-card">
+        <h3>📉 Contexto del Problema Real</h3>
+        <p>En situaciones de crisis, existen <strong>puntos críticos o umbrales</strong> donde el comportamiento del sistema cambia drásticamente. Este módulo encuentra <strong>raíces de ecuaciones no lineales</strong> que representan:</p>
+        <ul style="margin-top: 0.8rem; margin-left: 1.2rem; color: var(--text-secondary); line-height: 1.6;">
+          <li><strong>💰 Gasto Acumulado vs Ingreso Familiar:</strong> Determina el <strong>día exacto de quiebra familiar</strong>.</li>
+          <li><strong>⛽ Consumo vs Reposición de Combustible:</strong> Encuentra el <strong>día crítico de agotamiento de reservas</strong>.</li>
+          <li><strong>📢 Modelo Social de Masificación:</strong> Identifica el <strong>umbral donde la protesta social se masifica</strong>.</li>
+        </ul>
+      </div>
+      <div class="info-card algo-card">
+        <h3>⚙️ Algoritmos de Raíces</h3>
+        <p><strong>📐 Bisección:</strong> Divide el intervalo. ✅ <strong>Siempre converge</strong>. 🐢 Lineal O(1/2).</p>
+        <p><strong>⚡ Newton-Raphson:</strong> Usa derivada. 🚀 <strong>Convergencia cuadrática O(h²)</strong>. ⚠️ Sensible a condición inicial.</p>
+        <p><strong>📊 Secante:</strong> No requiere derivada. 📈 <strong>Superlineal O(1.618)</strong>. ⚖️ Buen equilibrio.</p>
+      </div>
+    </div>
+
+    <!-- Panel de control -->
+    <div class="panel controls-panel">
+      <h3 class="panel-title">⚙️ Configuración del Escenario</h3>
+
+      <div style="margin-bottom: 1rem;">
+        <label for="e-funcion-select" style="font-family: monospace; font-size: 0.75rem; color: #7c8299;">📋 SELECCIONAR FUNCIÓN A ANALIZAR</label>
+        <select id="e-funcion-select" class="sim-select" style="background: rgba(244,114,182,0.1); border-color: #f472b6;">
+          <option value="gasto">💰 Gasto Acumulado vs Ingreso (Día de quiebra familiar)</option>
+          <option value="combustible">⛽ Consumo vs Reposición (Punto crítico de reserva)</option>
+          <option value="social">📢 Modelo Social (Umbral de masificación)</option>
+        </select>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-bottom: 1rem;">
+        <div class="form-group"><label for="e-ingreso">💰 Ingreso (Bs)</label><input type="number" id="e-ingreso" class="sim-input" value="500" step="50"></div>
+        <div class="form-group"><label for="e-a">🔽 Intervalo a</label><input type="number" id="e-a" class="sim-input" value="1" step="1"></div>
+        <div class="form-group"><label for="e-b">🔼 Intervalo b</label><input type="number" id="e-b" class="sim-input" value="400" step="10"></div>
+        <div class="form-group"><label for="e-tol">🎯 Tolerancia</label><input type="number" id="e-tol" class="sim-input" value="0.0001" step="0.0001"></div>
+        <div class="form-group"><label for="e-x0">🎯 Newton: x₀</label><input type="number" id="e-x0" class="sim-input" value="50" step="10"></div>
+      </div>
+
+      <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button id="e-btn-biseccion" class="btn-run" style="background-color: #8b5cf6; color: white;">📐 Bisección</button>
+        <button id="e-btn-newton" class="btn-run" style="background-color: #10b981; color: white;">⚡ Newton-Raphson</button>
+        <button id="e-btn-secante" class="btn-run" style="background-color: #f59e0b; color: white;">📊 Secante</button>
+      </div>
+
+            <div class="info-card" style="background: var(--bg-card);">
+        <h3>📐 Función Actual y su Significado</h3>
+        <div id="e-funcion-info" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <p><strong>💰 f(x) = (x²/200) - 500</strong></p>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">
+            📖 <strong>¿Qué representa?</strong> El gasto acumulado de una familia crece cuadráticamente (x²/200). 
+            El ingreso familiar es de <strong>500 Bs</strong>. Buscamos el <strong>día x</strong> donde el gasto iguala al ingreso.
+          </p>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">
+            🎯 <strong>¿Qué significa la raíz?</strong> Cuando f(x) = 0, el gasto acumulado = ingreso. 
+            Ese es el <strong>día de quiebra familiar</strong>. Antes de ese día la familia puede cubrir sus gastos, después entra en déficit.
+          </p>
+          <p style="font-size: 0.85rem; color: var(--text-tertiary); margin: 0;">
+            📌 <strong>Raíz esperada:</strong> x ≈ 316.23 días (aproximadamente 10.5 meses).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultados -->
+    <div id="e-results" class="results-wrapper hidden">
+
+      <!-- KPIs -->
+      <div class="kpi-bar" id="e-kpi-bar"></div>
+
+      <!-- Tabla de iteraciones -->
+      <div class="panel table-panel">
+        <h3 class="panel-title" id="e-tabla-titulo">📋 Tabla de Iteraciones</h3>
+        <div class="table-scroll">
+          <table class="sim-table" id="e-tabla-iteraciones">
+            <thead id="e-tabla-head"><tr><th>Iter</th><th>a</th><th>b</th><th>c (raíz)</th><th>f(c)</th><th>Error</th></tr></thead>
+            <tbody id="e-tabla-body"><tr><td colspan="6">Ejecute un método</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gráfico -->
+      <div class="panel chart-panel">
+        <h3 class="panel-title">📈 Gráfico de la Función con Raíz Señalada</h3>
+        <div class="chart-container" style="min-height: 320px;">
+          <canvas id="e-chart-funcion"></canvas>
+        </div>
+      </div>
+
+      <!-- Tabla comparativa -->
+      <div class="panel table-panel">
+        <h3 class="panel-title">🏆 Comparación de Métodos</h3>
+        <div class="table-scroll">
+          <table class="sim-table" id="e-tabla-comparacion">
+            <thead><tr><th>Método</th><th>Raíz</th><th>Iteraciones</th><th>Error final</th><th>Orden Convergencia</th></tr></thead>
+            <tbody id="e-comparacion-body"><tr><td colspan="5">Ejecute los métodos</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Análisis completo -->
+      <div class="panel interpretation-panel">
+        <h3 class="panel-title">🧠 Análisis Crítico — Resultados y Conclusiones</h3>
+        <div id="e-interpretation" class="interpretation-content" style="display: flex; flex-direction: column; gap: 1rem;">
+          <p>Ejecute los métodos para ver el análisis completo.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              TAB: ESCENARIO F                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-escenario-f">
+    <section id="escenario-f" class="scenario-section">
+
+      <header class="scenario-header">
+        <div class="scenario-badge">Escenario F</div>
+        <h2 class="scenario-title">Rumores de Desabastecimiento y Pánico en la Red de Distribución</h2>
+        <p class="scenario-subtitle">Sistemas de Ecuaciones Lineales Mal Condicionados</p>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-card context-card">
+          <h3><span class="icon">🏪</span> Contexto del Problema Real</h3>
+          <p>
+            Durante una crisis, los rumores de desabastecimiento generan pánico colectivo que distorsiona
+            la demanda real en mercados y centros de distribución. Tres zonas de abasto (Zona A, B y C)
+            comparten una red logística con capacidades interconectadas. Cuando la información sobre
+            disponibilidad de stock se contamina con ruido (rumores), el sistema de distribución
+            puede volverse <strong>matemáticamente inestable</strong>: pequeños errores en los datos
+            de entrada producen soluciones radicalmente distintas en las asignaciones de recursos.
+          </p>
+        </div>
+        <div class="info-card algo-card">
+          <h3><span class="icon">⚙️</span> Algoritmo: Regla de Cramer + Número de Condición</h3>
+          <p>
+            Se resuelve el sistema <strong>Ax = b</strong> (3×3) usando la <strong>Regla de Cramer</strong>:
+            cada variable <em>xᵢ = det(Aᵢ) / det(A)</em>, donde Aᵢ es la matriz A con la columna <em>i</em>
+            reemplazada por el vector <em>b</em>. Para cuantificar la inestabilidad, se calcula el
+            <strong>Número de Condición κ(A) = ‖A‖∞ · ‖A⁻¹‖∞</strong>. Si κ(A) ≫ 1, el sistema es
+            <em>mal condicionado</em>: un rumor del 5% en los datos puede generar errores de cientos de
+            por ciento en las asignaciones de distribución.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h3 class="panel-title">⚙️ Configuración del Escenario</h3>
+        <div class="form-grid-f">
+          <div class="form-group">
+            <label for="f-rumor-tipo">Tipo de Perturbación (Rumor)</label>
+            <select id="f-rumor-tipo" class="sim-select">
+              <option value="0.00">Rumor bajo</option>
+              <option value="0.05" selected>Rumor medio</option>
+              <option value="0.10">Rumor alto</option>
+              <option value="0.15">Pánico de compra</option>
+              <option value="0.08">Reducción de stock</option>
+              <option value="0.12">Aumento artificial de demanda</option>
+            </select>
+          </div>
+          <div class="form-group slider-group">
+            <label for="f-perturbacion">
+              Porcentaje de perturbación: <strong id="f-perturbacion-val">5</strong>%
+            </label>
+            <input type="range" id="f-perturbacion" class="sim-slider" min="0" max="20" step="1" value="5">
+          </div>
+          <div class="form-group">
+            <label for="f-preset">Preset de Matriz Logística</label>
+            <select id="f-preset" class="sim-select">
+              <option value="bien">Bien condicionada (κ ≈ bajo)</option>
+              <option value="mal" selected>Mal condicionada (κ ≫ 1)</option>
+              <option value="critica">Crítica (casi singular)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="matrix-preview-container">
+          <div class="matrix-block">
+            <h4>Matriz A (base)</h4>
+            <div id="f-matrix-A" class="matrix-display"></div>
+          </div>
+          <div class="matrix-block">
+            <h4>Vector b (demanda)</h4>
+            <div id="f-vector-b" class="matrix-display"></div>
+          </div>
+          <div class="matrix-block">
+            <h4>Matriz A* (perturbada)</h4>
+            <div id="f-matrix-Ap" class="matrix-display"></div>
+          </div>
+        </div>
+
+        <button id="f-btn-run" class="btn-run">
+          <span class="btn-icon">▶</span> Ejecutar Simulación
+        </button>
+      </div>
+
+      <div id="f-results" class="results-wrapper hidden">
+        <div class="kpi-bar" id="f-kpi-bar"></div>
+        <div class="results-grid">
+          <div class="panel table-panel">
+            <h3 class="panel-title">📋 Tabla de Resultados</h3>
+            <div class="table-scroll">
+              <table class="sim-table" id="f-table">
+                <thead>
+                  <tr>
+                    <th>Variable</th>
+                    <th>Solución Original (x)</th>
+                    <th>Solución Perturbada (x*)</th>
+                    <th>Δ Absoluto</th>
+                    <th>Δ Relativo (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="f-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <h3 class="panel-title">📊 Comparación de Soluciones</h3>
+            <div class="chart-container">
+              <canvas id="f-chart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="results-grid">
+          <div class="panel table-panel">
+            <h3 class="panel-title">🔢 Determinantes (Regla de Cramer)</h3>
+            <div class="table-scroll">
+              <table class="sim-table" id="f-table-dets">
+                <thead>
+                  <tr>
+                    <th>det(A)</th>
+                    <th>det(A₁)</th>
+                    <th>det(A₂)</th>
+                    <th>det(A₃)</th>
+                    <th>κ(A)</th>
+                    <th>Condición</th>
+                  </tr>
+                </thead>
+                <tbody id="f-table-dets-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <h3 class="panel-title">📈 Error Relativo vs Perturbación</h3>
+            <div class="chart-container">
+              <canvas id="f-chart2"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="panel interpretation-panel">
+          <h3 class="panel-title">🧠 Interpretación Crítica</h3>
+          <div id="f-interpretation" class="interpretation-content"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              TAB: ESCENARIO G                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-escenario-g">
+    <section id="escenario-g" class="scenario-section">
+
+      <header class="scenario-header">
+        <div class="scenario-badge escenario-g-badge">Escenario G</div>
+        <h2 class="scenario-title">Modelo de Difusión de Opinión y Descontento Social</h2>
+        <p class="scenario-subtitle">Sistema de EDOs Acopladas — Runge-Kutta 4º Orden (RK4)</p>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-card context-card">
+          <h3><span class="icon">🏙️</span> Contexto del Problema Real</h3>
+          <p>
+            En contextos de crisis social, el descontento se difunde como una epidemia entre la población.
+            Se modelan tres grupos dinámicos: <strong>N(t)</strong> ciudadanos neutrales susceptibles de
+            contagiarse por el descontento, <strong>M(t)</strong> manifestantes activos que propagan la
+            inconformidad, y <strong>D(t)</strong> mediadores o actores de diálogo que intentan reducir
+            la tensión. La interacción entre estos grupos sigue un sistema de EDOs acopladas no lineales,
+            análogo a modelos epidemiológicos SIR, donde los parámetros determinan si el conflicto se
+            escala, se estabiliza o se extingue.
+          </p>
+        </div>
+        <div class="info-card algo-card">
+          <h3><span class="icon">⚙️</span> Algoritmo: Runge-Kutta de 4to Orden (RK4)</h3>
+          <p>
+            El método RK4 aproxima la solución de las EDOs evaluando la derivada en 4 puntos intermedios
+            por cada paso <em>h</em>: <em>k₁ = h·f(tₙ, yₙ)</em>, <em>k₂ = h·f(tₙ+h/2, yₙ+k₁/2)</em>,
+            <em>k₃ = h·f(tₙ+h/2, yₙ+k₂/2)</em>, <em>k₄ = h·f(tₙ+h, yₙ+k₃)</em>.
+            La actualización es <em>yₙ₊₁ = yₙ + (k₁ + 2k₂ + 2k₃ + k₄)/6</em>.
+            Las tres variables N, M, D se integran <strong>simultáneamente</strong> en cada paso,
+            capturando el acoplamiento no lineal del sistema social.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel equations-panel">
+        <h3 class="panel-title">📐 Ecuaciones del Modelo</h3>
+        <div class="equations-grid">
+          <div class="eq-card eq-N">
+            <div class="eq-label">N'(t) =</div>
+            <div class="eq-formula">−a·N·M + b·D</div>
+            <div class="eq-desc">Neutros: contagio por manifestantes, retorno desde mediadores</div>
+          </div>
+          <div class="eq-card eq-M">
+            <div class="eq-label">M'(t) =</div>
+            <div class="eq-formula">a·N·M − c·M·D</div>
+            <div class="eq-desc">Manifestantes: reclutamiento de neutros, disuasión por mediadores</div>
+          </div>
+          <div class="eq-card eq-D">
+            <div class="eq-label">D'(t) =</div>
+            <div class="eq-formula">k·M − r·D</div>
+            <div class="eq-desc">Mediadores: activación por conflicto, desgaste institucional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h3 class="panel-title">⚙️ Parámetros del Modelo</h3>
+        <div class="params-grid">
+          <div class="params-group">
+            <h4 class="params-group-title">Condiciones Iniciales (t=0)</h4>
+            <div class="param-row">
+              <label for="g-N0">N(0) — Neutros iniciales</label>
+              <input type="number" id="g-N0" class="sim-input" value="800" min="0" max="10000">
+            </div>
+            <div class="param-row">
+              <label for="g-M0">M(0) — Manifestantes iniciales</label>
+              <input type="number" id="g-M0" class="sim-input" value="100" min="0" max="10000">
+            </div>
+            <div class="param-row">
+              <label for="g-D0">D(0) — Mediadores iniciales</label>
+              <input type="number" id="g-D0" class="sim-input" value="50" min="0" max="10000">
+            </div>
+          </div>
+          <div class="params-group">
+            <h4 class="params-group-title">Tasas de Interacción</h4>
+            <div class="param-row">
+              <label for="g-a">a — Tasa de contagio</label>
+              <input type="number" id="g-a" class="sim-input" value="0.001" min="0" step="0.0001">
+            </div>
+            <div class="param-row">
+              <label for="g-b">b — Retorno a neutros</label>
+              <input type="number" id="g-b" class="sim-input" value="0.05" min="0" step="0.001">
+            </div>
+            <div class="param-row">
+              <label for="g-c">c — Efectividad del diálogo</label>
+              <input type="number" id="g-c" class="sim-input" value="0.002" min="0" step="0.0001">
+            </div>
+            <div class="param-row">
+              <label for="g-k">k — Reacción institucional</label>
+              <input type="number" id="g-k" class="sim-input" value="0.1" min="0" step="0.001">
+            </div>
+            <div class="param-row">
+              <label for="g-r">r — Desgaste de mediadores</label>
+              <input type="number" id="g-r" class="sim-input" value="0.05" min="0" step="0.001">
+            </div>
+          </div>
+          <div class="params-group">
+            <h4 class="params-group-title">Parámetros de Simulación</h4>
+            <div class="param-row">
+              <label for="g-tmax">t_max — Días de simulación</label>
+              <input type="number" id="g-tmax" class="sim-input" value="50" min="10" max="200">
+            </div>
+            <div class="param-row">
+              <label for="g-h">h — Paso de integración</label>
+              <input type="number" id="g-h" class="sim-input" value="0.5" min="0.1" max="2" step="0.1">
+            </div>
+            <div class="param-row">
+              <label for="g-escenario">Escenario predefinido</label>
+              <select id="g-escenario" class="sim-select">
+                <option value="custom">Personalizado</option>
+                <option value="escalada">Escalada del conflicto</option>
+                <option value="mediacion">Mediación efectiva</option>
+                <option value="sin_mediadores">Sin mediadores (D=0)</option>
+                <option value="estabilizacion">Estabilización gradual</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button id="g-btn-run" class="btn-run btn-run-g">
+          <span class="btn-icon">▶</span> Ejecutar Simulación RK4
+        </button>
+      </div>
+
+      <div id="g-results" class="results-wrapper hidden">
+        <div class="kpi-bar" id="g-kpi-bar"></div>
+        <div class="results-grid results-grid-tall">
+          <div class="panel chart-panel chart-panel-main">
+            <h3 class="panel-title">📊 Dinámica Poblacional (RK4)</h3>
+            <div class="chart-container chart-container-tall">
+              <canvas id="g-chart-main"></canvas>
+            </div>
+          </div>
+          <div class="panel chart-panel">
+            <h3 class="panel-title">🌀 Diagrama de Fase (N vs M)</h3>
+            <div class="chart-container">
+              <canvas id="g-chart-phase"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="panel table-panel">
+          <h3 class="panel-title">📋 Tabla de Datos (muestra cada 5 pasos)</h3>
+          <div class="table-scroll">
+            <table class="sim-table" id="g-table">
+              <thead>
+                <tr>
+                  <th>t (días)</th>
+                  <th>N(t) Neutros</th>
+                  <th>M(t) Manifestantes</th>
+                  <th>D(t) Mediadores</th>
+                  <th>Total</th>
+                  <th>% Manifestantes</th>
+                </tr>
+              </thead>
+              <tbody id="g-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel chart-panel">
+          <h3 class="panel-title">📉 Tasas de Cambio dN/dt, dM/dt, dD/dt</h3>
+          <div class="chart-container">
+            <canvas id="g-chart-rates"></canvas>
+          </div>
+        </div>
+        <div class="panel interpretation-panel">
+          <h3 class="panel-title">🧠 Interpretación Crítica</h3>
+          <div id="g-interpretation" class="interpretation-content"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--          TABS PLACEHOLDER (A–E, H)             -->
+  <!-- ══════════════════════════════════════════════ -->
+ <div class="tab-panel" id="tab-escenario-a">
+    <section id="escenario-a" class="scenario-section">
+
+      <header class="scenario-header">
+        <div class="scenario-badge" style="background: rgba(168, 85, 247, 0.12); border-color: #a855f7; color: #a855f7;">
+          Escenario A
+        </div>
+        <h2 class="scenario-title">Optimización del Abastecimiento y Red de Transporte</h2>
+        <p class="scenario-subtitle">Sistemas de Ecuaciones Lineales ($Ax = b$)</p>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-card context-card">
+          <h3>📦 Contexto del Problema Real</h3>
+          <p>Se debe simular la distribución de recursos esenciales desde 3 plantas de acopio estratégicas hacia 3 zonas clave de la ciudad (Norte, Centro y Sur). Las variables representan los flujos de envío comprometidos. El sistema permite modelar escenarios críticos modificando la demanda urbana o aplicando <strong>bloqueos de carreteras</strong>, evaluando instantáneamente qué zonas sufren mayor desabastecimiento.</p>
+        </div>
+        <div class="info-card algo-card">
+          <h3>⚙️ Métodos Numéricos Evaluados</h3>
+          <p><strong>Descomposición LU:</strong> Solución directa exacta por factorización de matrices.<br>
+          <strong>Jacobi y Gauss-Seidel:</strong> Métodos iterativos clásicos. Dependen fuertemente de la diagonal dominancia de la matriz.<br>
+          <strong>SOR (Sobrerrelajación):</strong> Acelera la convergencia de Gauss-Seidel usando un factor de relajación $\omega$.</p>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h3 class="panel-title">⚙️ Configuración de la Red y Restricciones</h3>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+          <div class="form-group">
+            <label for="a-metodo-select">🎯 Algoritmo de Resolución</label>
+            <select id="a-metodo-select" class="sim-select">
+              <option value="lu">Descomposición LU (Directo)</option>
+              <option value="jacobi">Iterativo de Jacobi</option>
+              <option value="gauss-seidel" selected>Iterativo de Gauss-Seidel</option>
+              <option value="sor">Iteración SOR (Sobrerrelajación)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="a-bloqueo-select">🚧 Simulación de Conflictos / Bloqueos</label>
+            <select id="a-bloqueo-select" class="sim-select">
+              <option value="ninguno">🟢 Rutas Despejadas (Operación Normal)</option>
+              <option value="norte">⚠️ Bloqueo en Eje Norte (Planta 1 afectada)</option>
+              <option value="sur">🚨 Bloqueo en Eje Sur (Reducción de caminos a Zona Sur)</option>
+              <option value="critico">💀 Bloqueo Total y Pánico General (Aumento de Demanda)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label for="a-demanda-norte">📈 Demanda Mínima Norte</label>
+            <input type="number" id="a-demanda-norte" class="sim-input" value="120" min="50" max="500">
+          </div>
+          <div class="form-group">
+            <label for="a-demanda-centro">📈 Demanda Mínima Centro</label>
+            <input type="number" id="a-demanda-centro" class="sim-input" value="180" min="50" max="500">
+          </div>
+          <div class="form-group">
+            <label for="a-demanda-sur">📈 Demanda Mínima Sur</label>
+            <input type="number" id="a-demanda-sur" class="sim-input" value="100" min="50" max="500">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;" id="a-sor-config" class="hidden">
+          <div class="form-group slider-group">
+            <label for="a-omega-slider">Factor de Relajación SOR ($\omega$): <strong id="a-omega-val">1.25</strong></label>
+            <input type="range" id="a-omega-slider" class="sim-slider" min="0.1" max="1.9" step="0.05" value="1.25">
+          </div>
+        </div>
+
+        <button id="a-btn-run" class="btn-run" style="background-color: #a855f7; color: white;">
+          <span class="btn-icon">▶</span> Optimizar y Asignar Flujos
+        </button>
+      </div>
+
+      <div id="a-results" class="results-wrapper hidden">
+        <div class="kpi-bar" id="a-kpi-bar"></div>
+
+        <div class="results-grid">
+          <div class="panel table-panel">
+            <h3 class="panel-title">📋 Distribución Óptima de Combustible / Alimentos</h3>
+            <div class="table-scroll">
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Ruta de Envío</th>
+                    <th>Asignación Calculada (Unidades)</th>
+                    <th>Estado de Capacidad</th>
+                  </tr>
+                </thead>
+                <tbody id="a-table-body">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel chart-panel">
+            <h3 class="panel-title">📊 Flujos Asignados por Zona</h3>
+            <div class="chart-container">
+              <canvas id="a-chart-main"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel table-panel" style="margin-top: 1.5rem;">
+          <h3 class="panel-title">⚡ Desempeño y Análisis Numérico</h3>
+          <div class="table-scroll">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Método Numérico</th>
+                  <th>Iteraciones para Converger</th>
+                  <th>Error de Estimación Final</th>
+                  <th>Estado del Sistema</th>
+                </tr>
+              </thead>
+              <tbody id="a-table-meta">
+                </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel interpretation-panel" style="margin-top: 1.5rem;">
+          <h3 class="panel-title">🧠 Análisis Crítico Estratégico (Toma de Decisiones)</h3>
+          <div id="a-interpretation" class="interpretation-content">
+            </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+  <div class="tab-panel" id="tab-escenario-b">
+    <section id="escenario-b" class="scenario-section">
+
+      <header class="scenario-header">
+        <div class="scenario-badge" style="background: rgba(239, 68, 68, 0.12); border-color: #ef4444; color: #ef4444;">
+          Escenario B
+        </div>
+        <h2 class="scenario-title">Vaciado Crítico de Reservas en Plantas de Carburante</h2>
+        <p class="scenario-subtitle">Resolución de Ecuaciones Diferenciales Ordinarias ($\frac{dR}{dt} = \text{Entrada} - \text{Consumo}$)</p>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-card context-card">
+          <h3>⛽ Simulación de Desabastecimiento</h3>
+          <p>Este módulo analiza la variación del volumen de carburantes ($R$) almacenados en una planta principal a lo largo del tiempo ($t$). Permite evaluar cómo factores externos críticos (como bloqueos de caminos que cortan el suministro o compras nerviosas por pánico generalizado) aceleran el vaciado del stock disponible, determinando con precisión matemática el momento de colapso físico.</p>
+        </div>
+        <div class="info-card algo-card">
+          <h3>📐 Métodos Predictivos Utilizados</h3>
+          <p><strong>Euler:</strong> Método de primer orden, simple pero acumula error rápidamente.<br>
+          <strong>Heun:</strong> Corrección de segundo orden que promedia las pendientes inicial y final.<br>
+          <strong>RK4 (Runge-Kutta 4to Orden):</strong> Estándar de alta precisión con un error local de truncamiento de orden de aproximación superior $O(h^4)$.</p>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h3 class="panel-title">⚙️ Parámetros de Simulación Operativa</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.2rem;">
+          <div class="form-group">
+            <label for="b-reserva-ini">🛢️ Reserva Inicial ($R_0$ - Litros)</label>
+            <input type="number" id="b-reserva-ini" class="sim-input" value="50000" min="5000" step="5000">
+          </div>
+          <div class="form-group">
+            <label for="b-entrada-base">📥 Flujo de Entrada (Litros/día)</label>
+            <input type="number" id="b-entrada-base" class="sim-input" value="8000" min="0" step="1000">
+          </div>
+          <div class="form-group">
+            <label for="b-consumo-base">📤 Consumo Normal (Litros/día)</label>
+            <input type="number" id="b-consumo-base" class="sim-input" value="12000" min="1000" step="1000">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label for="b-crisis-select">🚨 Factor de Crisis Social</label>
+            <select id="b-crisis-select" class="sim-select">
+              <option value="normal">🟢 Sin Incidentes (Consumo Estable)</option>
+              <option value="panico">⚠️ Pánico Generalizado (+50% Consumo por Compras Nerviosas)</option>
+              <option value="bloqueo">🚫 Bloqueo de Carreteras Total (Entrada de suministro cae a 0)</option>
+              <option value="critico">💀 Bloqueo Total + Pánico Máximo (Sin ingresos y Consumo duplicado)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div>
+              <label for="b-tmax">⏱️ Días Máximos ($t$)</label>
+              <input type="number" id="b-tmax" class="sim-input" value="15" min="2" max="60">
+            </div>
+            <div>
+              <label for="b-paso-h">📏 Tamaño de Paso ($h$)</label>
+              <input type="number" id="b-paso-h" class="sim-input" value="0.5" min="0.05" max="2" step="0.05">
+            </div>
+          </div>
+        </div>
+
+        <button id="b-btn-run" class="btn-run" style="background-color: #ef4444; color: white;">
+          <span class="btn-icon">⚡</span> Proyectar Curva de Vaciado
+        </button>
+      </div>
+
+      <div id="b-results" class="results-wrapper hidden">
+        <div class="kpi-bar" id="b-kpi-bar">
+          </div>
+
+        <div class="results-grid">
+          <div class="panel chart-panel">
+            <h3 class="panel-title">📈 Trayectoria de las Reservas según Métodos Numéricos</h3>
+            <div class="chart-container" style="position: relative; height: 350px; width: 100%;">
+              <canvas id="b-chart-main"></canvas>
+            </div>
+          </div>
+
+          <div class="panel table-panel">
+            <h3 class="panel-title">📋 Datos Computados de Autonomía (Evolución RK4)</h3>
+            <div class="table-scroll" style="max-height: 350px; overflow-y: auto;">
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Tiempo ($t$ - Días)</th>
+                    <th>Volumen Calculado (L)</th>
+                    <th>Estado Crítico</th>
+                  </tr>
+                </thead>
+                <tbody id="b-table-body">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel interpretation-panel" style="margin-top: 1.5rem;">
+          <h3 class="panel-title">🧠 Conclusiones y Diagnóstico de Seguridad Energética</h3>
+          <div id="b-interpretation" class="interpretation-content">
+            </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+
+  <div class="tab-panel" id="tab-escenario-h">
+    <div class="placeholder-section">
+      <div class="placeholder-letter">H</div>
+      <h2>Escenario H — Colapso Energético</h2>
+      <p>Análisis de estabilidad de redes eléctricas y modelado de apagones en cascada. Próximamente disponible.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              TAB: METODOLOGÍA                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-metodologia">
+    <div class="scenario-section">
+      <header class="scenario-header">
+        <div class="scenario-badge" style="background:rgba(138,180,248,0.12);border-color:#8ab4f8;color:#8ab4f8;">
+          Proyecto</div>
+        <h2 class="scenario-title">Metodología Matemática</h2>
+        <p class="scenario-subtitle">Fundamentos algorítmicos de las simulaciones</p>
+      </header>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3><span class="icon">📐</span> Regla de Cramer</h3>
+          <p>Para un sistema Ax = b con det(A) ≠ 0, la solución única es xᵢ = det(Aᵢ)/det(A), donde Aᵢ es la matriz
+            A con la columna i reemplazada por b. Implementado con determinantes 3×3 por expansión de cofactores,
+            con complejidad O(n!) — adecuado para n=3.</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="icon">κ</span> Número de Condición</h3>
+          <p>κ(A) = ‖A‖∞ · ‖A⁻¹‖∞ donde ‖A‖∞ = max_i Σⱼ|aᵢⱼ|. Cuantifica cuánto puede amplificar el sistema los
+            errores de entrada. Si κ ≈ 10ᵏ, se pierden aproximadamente k dígitos de precisión. κ > 1000 indica
+            sistema mal condicionado.</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="icon">∂</span> Runge-Kutta de 4to Orden</h3>
+          <p>Método de paso fijo para EDOs con error local O(h⁵) y error global O(h⁴). Evalúa 4 pendientes por paso:
+            k₁ en el inicio, k₂ y k₃ en el punto medio, k₄ al final. La combinación ponderada yₙ₊₁ = yₙ +
+            h(k₁+2k₂+2k₃+k₄)/6 garantiza alta precisión.</p>
+        </div>
+        <div class="info-card">
+          <h3><span class="icon">⚡</span> Estabilidad Numérica</h3>
+          <p>Para el modelo social acoplado, la estabilidad del RK4 requiere h &lt; 2/λ_max donde λ_max es el
+            autovalor dominante del jacobiano. Con los parámetros típicos del modelo, h = 0.5 días garantiza
+            estabilidad. Se aplica clamping de positividad para evitar poblaciones negativas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              TAB: REFERENCIAS                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-referencias">
+    <div class="scenario-section">
+      <header class="scenario-header">
+        <div class="scenario-badge" style="background:rgba(138,180,248,0.12);border-color:#8ab4f8;color:#8ab4f8;">
+          Bibliografía</div>
+        <h2 class="scenario-title">Referencias</h2>
+        <p class="scenario-subtitle">Fundamentos bibliográficos del proyecto</p>
+      </header>
+      <div class="ref-list">
+        <div class="ref-item">
+          <div class="ref-num">01</div>
+          <div class="ref-body">
+            <strong>Burden, R. L. & Faires, J. D.</strong> (2011). <em>Numerical Analysis</em> (9ª ed.).
+            Brooks/Cole. — Capítulos 6 (Métodos directos) y 5 (Ecuaciones Diferenciales).
+          </div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-num">02</div>
+          <div class="ref-body">
+            <strong>Golub, G. H. & Van Loan, C. F.</strong> (2013). <em>Matrix Computations</em> (4ª ed.). Johns
+            Hopkins University Press. — Análisis del número de condición y matrices mal condicionadas.
+          </div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-num">03</div>
+          <div class="ref-body">
+            <strong>Strogatz, S. H.</strong> (2018). <em>Nonlinear Dynamics and Chaos</em> (2ª ed.). CRC Press. —
+            Modelos de población acoplada y análisis de puntos de equilibrio.
+          </div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-num">04</div>
+          <div class="ref-body">
+            <strong>Kermack, W. O. & McKendrick, A. G.</strong> (1927). "A contribution to the mathematical theory
+            of epidemics." <em>Proceedings of the Royal Society A</em>, 115(772). — Modelo SIR base para el
+            Escenario G.
+          </div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-num">05</div>
+          <div class="ref-body">
+            <strong>Chapra, S. C. & Canale, R. P.</strong> (2015). <em>Métodos Numéricos para Ingenieros</em> (7ª
+            ed.). McGraw-Hill. — Implementación práctica de RK4 y análisis de error.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+  </div><!-- /main-wrapper -->
+
+  <!-- ░░ SCRIPTS ░░ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/escenario-A.js"></script>
+  <script src="js/escenario-B.js"></script>
+  <script src="js/escenario-C.js"></script>
+  <script src="js/escenario-D.js"></script>
+  <script src="js/escenario-E.js"></script>
+  <script src="js/escenario-F.js"></script>
+  <script src="js/escenario-G.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
